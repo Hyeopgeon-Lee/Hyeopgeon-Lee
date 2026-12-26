@@ -1,4 +1,6 @@
 import tempfile
+import shutil
+import xml.etree.ElementTree as ET
 import unittest
 from pathlib import Path
 from unittest.mock import patch
@@ -15,7 +17,7 @@ class MobileLayoutTest(unittest.TestCase):
             {"state": "open", "draft": True},
             {"state": "open", "draft": False},
         ]
-        expected = ["Under Review", "Merged", "Closed", "Draft", "Under Review"]
+        expected = ["Open · Under Review", "Merged", "Closed", "Draft", "Open · Under Review"]
         payloads = {
             f"repos/{repo}/pulls/{number}": {
                 "number": number,
@@ -34,6 +36,7 @@ class MobileLayoutTest(unittest.TestCase):
         with tempfile.TemporaryDirectory() as folder:
             root = Path(folder)
             (root / "assets" / "badges").mkdir(parents=True)
+            shutil.copytree(refresh.ROOT / "assets" / "logos", root / "assets" / "logos")
             readme = root / "README.md"
             readme.write_text(
                 "Intro\n<!-- OSS:START -->\nold\n<!-- OSS:END -->\n"
@@ -47,16 +50,23 @@ class MobileLayoutTest(unittest.TestCase):
                 self.assertEqual(first, readme.read_text(encoding="utf-8"))
             self.assertNotIn("| Project", first)
             self.assertNotIn("| Public pull requests", first)
-            self.assertEqual(first.count("\n- **["), 5)
+            self.assertEqual(first.count('width="300"'), 5)
             self.assertIn("Includes personal repositories.", first)
             self.assertIn("Intro", first)
             self.assertIn("Research", first)
             self.assertIn("Contact", first)
             for (repo, number, name, *_), label in zip(refresh.data, expected):
-                self.assertIn(f"**[{name}](https://github.com/{repo}/pull/{number})**", first)
-                self.assertIn(f'alt="{label}"', first)
+                self.assertIn(f'href="https://github.com/{repo}/pull/{number}"', first)
+                self.assertIn(f'alt="{name} #{number} — {label}:', first)
                 badge = root / "assets" / "badges" / (repo.rsplit("/", 1)[-1] + ".svg")
                 self.assertIn(label, badge.read_text(encoding="utf-8"))
+                card = root / "assets" / "cards" / (repo.rsplit("/", 1)[-1] + ".svg")
+                ET.fromstring(card.read_text(encoding="utf-8"))
+                self.assertIn(label.upper(), card.read_text(encoding="utf-8"))
+            stats = (root / "assets" / "cards" / "activity-stats.svg").read_text()
+            ET.fromstring(stats)
+            self.assertIn("Includes personal repositories", stats)
+            self.assertTrue((root / "assets" / "cards" / "profile-banner.svg").is_file())
 
 
 if __name__ == "__main__":
