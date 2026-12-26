@@ -1,12 +1,13 @@
 from pathlib import Path
 import html, json, subprocess
+import profile_cards
 ROOT=Path(__file__).resolve().parents[1]
 data=[
-    ("apache/spark",61793,"Apache Spark","SQL optimizer · correlated subqueries","spark.png"),
-    ("apache/airflow",79758,"Apache Airflow","ADBC autocommit","airflow.svg"),
-    ("apache/arrow",56370,"Apache Arrow","Flight RPC · IPC compression","arrow.png"),
-    ("pandas-dev/pandas",73220,"pandas","JSON · floating-point dtypes","pandas.svg"),
-    ("huggingface/sentence-transformers",4745,"Sentence Transformers","DDP · loss-weight synchronization","sentence-transformers.png"),
+    ("apache/spark",61793,"Apache Spark","SQL optimizer","spark-card.png"),
+    ("apache/airflow",79758,"Apache Airflow","ADBC connection handling","airflow-card.png"),
+    ("apache/arrow",56370,"Apache Arrow","Flight IPC compression","arrow-card.png"),
+    ("pandas-dev/pandas",73220,"pandas","JSON numeric dtypes","pandas-card.png"),
+    ("huggingface/sentence-transformers",4745,"Sentence Transformers","DDP loss synchronization","sentence-transformers-card.png"),
 ]
 def api(*args):
     return json.loads(subprocess.check_output(["gh","api",*args],text=True))
@@ -27,32 +28,36 @@ def section(text, begin,end, body):
 def main():
     rows=[]
     badges={}
+    cards={"profile-banner": profile_cards.hero}
     for repo,n,name,summary,logo in data:
         d=api(f"repos/{repo}/pulls/{n}")
         if d["user"]["login"].casefold()!="hyeopgeon-lee" or d["number"]!=n: raise ValueError("Unexpected PR identity")
         if d.get("merged"): state,color="Merged","#276749"
         elif d["state"]=="open" and d.get("draft"): state,color="Draft","#475569"
-        elif d["state"]=="open": state,color="Under Review","#1D4ED8"
+        elif d["state"]=="open": state,color="Open · Under Review","#1D4ED8"
         elif d["state"]=="closed": state,color="Closed","#52525B"
         else: raise ValueError("Unexpected PR state")
         key=repo.rsplit("/",1)[-1]
         badges[key]=svg_badge(state,color)
-        rows.append(f'- **[{name}]({d["html_url"]})** <a href="{d["html_url"]}"><img src="assets/badges/{key}.svg" alt="{esc(state)}" width="94"></a><br>{summary} · [#{n}]({d["html_url"]})')
+        url=f"https://github.com/{repo}/pull/{n}"
+        if d["html_url"] != url: raise ValueError("Unexpected PR URL")
+        cards[key] = profile_cards.card(name,summary,f"#{n}",logo,state,root=ROOT)
+        alt=f"{name} #{n} — {state}: {summary}"
+        rows.append(f'<a href="{url}"><img src="assets/cards/{key}.svg" width="300" alt="{esc(alt)}"></a>')
     prs=count("is:pr is:public author:Hyeopgeon-Lee")
     merged=count("is:pr is:public is:merged author:Hyeopgeon-Lee")
     commits=count("is:public author:Hyeopgeon-Lee","commits")
     assert merged<=prs and commits>=0
     # Only public search results, never private repo information.
-    activity=f"""**{prs:,}** public PRs · **{merged:,}** merged · **{commits:,}** indexed public commits
-
-[PR history](https://github.com/search?q=is%3Apr+is%3Apublic+author%3AHyeopgeon-Lee&type=pullrequests) · [Commit history](https://github.com/search?q=author%3AHyeopgeon-Lee+is%3Apublic&type=commits)
-
-Includes personal repositories."""
-    contributions="\n".join(rows)
+    cards["activity-stats"]=profile_cards.stats(prs,merged,commits)
+    activity=f'<img src="assets/cards/activity-stats.svg" width="620" alt="{prs:,} public PRs · {merged:,} merged PRs · {commits:,} indexed public commits. Includes personal repositories.">'
+    contributions="<p>"+" ".join(rows)+"</p>"
     original=(ROOT/"README.md").read_text(encoding="utf-8")
     revised=section(original,"<!-- OSS:START -->","<!-- OSS:END -->",contributions)
     revised=section(revised,"<!-- ACTIVITY:START -->","<!-- ACTIVITY:END -->",activity)
     for key,value in badges.items(): (ROOT/"assets"/"badges"/f"{key}.svg").write_text(value)
+    (ROOT/"assets"/"cards").mkdir(exist_ok=True)
+    for key,value in cards.items(): (ROOT/"assets"/"cards"/f"{key}.svg").write_text(value,encoding="utf-8")
     (ROOT/"README.md").write_text(revised,encoding="utf-8")
     print(f"Checked {len(rows)} upstream PRs; public PRs={prs}, merged={merged}, indexed commits={commits}.")
 if __name__=="__main__": main()
