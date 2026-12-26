@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 320" width="1200" height="320" role="img" aria-labelledby="title desc">
+<title id="title">Hyeopgeon Lee — Professor and Researcher</title>
+<desc id="desc">AI, data engineering, cloud and software systems</desc>
+<defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#08172D"/><stop offset="1" stop-color="#173D6E"/></linearGradient><linearGradient id="line" x1="0" x2="1"><stop stop-color="#58C5EA"/><stop offset="1" stop-color="#6175F5"/></linearGradient></defs>
+<rect width="1200" height="320" rx="16" fill="url(#bg)"/>
+<g stroke="#BCD7F5" stroke-opacity=".18" fill="none"><path d="M861 0v320M907 0v320M953 0v320M999 0v320M1045 0v320M1091 0v320M1137 0v320M1183 0v320M815 45h385M815 91h385M815 137h385M815 183h385M815 229h385M815 275h385"/><path d="M870 231L954 97l137 60-77 116Z" stroke="#70D6FC" stroke-opacity=".6" stroke-width="1.8"/><path d="M954 97l60 176M870 231l221-74m-77 116l132-47m-55-69l55 69M954 97l119-49 18 109" stroke="#80B7FF" stroke-width="1.5" stroke-opacity=".55"/></g>
+<g fill="#75DBF5" stroke="#B6EDFF" stroke-width="1"><circle cx="870" cy="231" r="4"/><circle cx="954" cy="97" r="7"/><circle cx="1091" cy="157" r="5"/><circle cx="1014" cy="273" r="4"/><circle cx="1146" cy="226" r="4"/><circle cx="1073" cy="48" r="4"/></g>
+<rect x="55" y="57" width="42" height="4" rx="2" fill="url(#line)"/>
+<g font-family="Arial, Helvetica, sans-serif">
+<text x="110" y="65" font-size="16" font-weight="600" fill="#9FCEF5" letter-spacing="3.1">KOREA POLYTECHNICS · COMPUTER ENGINEERING</text>
+<text x="55" y="144" font-size="70" font-weight="700" fill="#FFFFFF" letter-spacing="-1.8">Hyeopgeon Lee</text>
+<text x="58" y="190" font-size="31" font-weight="500" fill="#7DDBF7">Professor &amp; Researcher</text>
+<text x="58" y="233" font-size="19" fill="#DCEBFA">AI · Data Engineering · Cloud Native · Software Systems</text>
+<path d="M58 256H720" stroke="#7EA4D0" stroke-opacity=".35"/>
+<text x="58" y="283" font-size="14" font-weight="600" letter-spacing="3.8" fill="#E7F3FF">RESEARCH  /  TEACH  /  BUILD  /  SHARE</text>
+</g></svg>
