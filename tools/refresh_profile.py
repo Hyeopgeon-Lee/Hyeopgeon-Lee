@@ -37,7 +37,7 @@ def main():
         else: raise ValueError("Unexpected PR state")
         key=repo.rsplit("/",1)[-1]
         badges[key]=svg_badge(state,color)
-        rows.append(f'| <img src="assets/logos/{key}-card.png" alt="{esc(name)}" width="105"> | **[{name} #{n}]({d["html_url"]})**<br>{summary} | [![{state}](assets/badges/{key}.svg)]({d["html_url"]}) |')
+        rows.append(f'| <img src="assets/logos/{key}-card.png" alt="{esc(name)}" width="105"> | **[{name} #{n}]({d["html_url"]})**<br>{summary}<br>[![{state}](assets/badges/{key}.svg)]({d["html_url"]}) |')
     prs=count("is:pr is:public author:Hyeopgeon-Lee")
     merged=count("is:pr is:public is:merged author:Hyeopgeon-Lee")
     commits=count("is:public author:Hyeopgeon-Lee","commits")
@@ -50,7 +50,7 @@ def main():
 [Public PR history](https://github.com/search?q=is%3Apr+is%3Apublic+author%3AHyeopgeon-Lee&type=pullrequests) · [Public commit history](https://github.com/search?q=author%3AHyeopgeon-Lee+is%3Apublic&type=commits)
 
 Public search totals include personal repositories."""
-    table="| Project | Contribution | Status |\n| :--- | :--- | :---: |\n"+"\n".join(rows)
+    table="| Project | Contribution & status |\n| :---: | :--- |\n"+"\n".join(rows)
     original=(ROOT/"README.md").read_text(encoding="utf-8")
     revised=section(original,"<!-- OSS:START -->","<!-- OSS:END -->",table)
     revised=section(revised,"<!-- ACTIVITY:START -->","<!-- ACTIVITY:END -->",activity)

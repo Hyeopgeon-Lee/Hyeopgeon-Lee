@@ -14,13 +14,13 @@
 ## Open Source Contributions
 
 <!-- OSS:START -->
-| Project | Contribution | Status |
-| :--- | :--- | :---: |
-| <img src="assets/logos/spark-card.png" alt="Apache Spark" width="105"> | **[Apache Spark #61793](https://github.com/apache/spark/pull/61793)**<br>SQL optimizer · Correlated subqueries | [![Under Review](assets/badges/spark.svg)](https://github.com/apache/spark/pull/61793) |
-| <img src="assets/logos/airflow-card.png" alt="Apache Airflow" width="105"> | **[Apache Airflow #79758](https://github.com/apache/airflow/pull/79758)**<br>ADBC connection autocommit | [![Under Review](assets/badges/airflow.svg)](https://github.com/apache/airflow/pull/79758) |
-| <img src="assets/logos/arrow-card.png" alt="Apache Arrow" width="105"> | **[Apache Arrow #56370](https://github.com/apache/arrow/pull/56370)**<br>Flight RPC · IPC compression options | [![Under Review](assets/badges/arrow.svg)](https://github.com/apache/arrow/pull/56370) |
-| <img src="assets/logos/pandas-card.png" alt="pandas" width="105"> | **[pandas #73220](https://github.com/pandas-dev/pandas/pull/73220)**<br>JSON · Floating-point dtype preservation | [![Under Review](assets/badges/pandas.svg)](https://github.com/pandas-dev/pandas/pull/73220) |
-| <img src="assets/logos/sentence-transformers-card.png" alt="Sentence Transformers" width="105"> | **[Sentence Transformers #4745](https://github.com/huggingface/sentence-transformers/pull/4745)**<br>DDP · Loss-owned weight synchronization | [![Under Review](assets/badges/sentence-transformers.svg)](https://github.com/huggingface/sentence-transformers/pull/4745) |
+| Project | Contribution & status |
+| :---: | :--- |
+| <img src="assets/logos/spark-card.png" alt="Apache Spark" width="105"> | **[Apache Spark #61793](https://github.com/apache/spark/pull/61793)**<br>SQL optimizer · Correlated subqueries<br>[![Under Review](assets/badges/spark.svg)](https://github.com/apache/spark/pull/61793) |
+| <img src="assets/logos/airflow-card.png" alt="Apache Airflow" width="105"> | **[Apache Airflow #79758](https://github.com/apache/airflow/pull/79758)**<br>ADBC connection autocommit<br>[![Under Review](assets/badges/airflow.svg)](https://github.com/apache/airflow/pull/79758) |
+| <img src="assets/logos/arrow-card.png" alt="Apache Arrow" width="105"> | **[Apache Arrow #56370](https://github.com/apache/arrow/pull/56370)**<br>Flight RPC · IPC compression options<br>[![Under Review](assets/badges/arrow.svg)](https://github.com/apache/arrow/pull/56370) |
+| <img src="assets/logos/pandas-card.png" alt="pandas" width="105"> | **[pandas #73220](https://github.com/pandas-dev/pandas/pull/73220)**<br>JSON · Floating-point dtype preservation<br>[![Under Review](assets/badges/pandas.svg)](https://github.com/pandas-dev/pandas/pull/73220) |
+| <img src="assets/logos/sentence-transformers-card.png" alt="Sentence Transformers" width="105"> | **[Sentence Transformers #4745](https://github.com/huggingface/sentence-transformers/pull/4745)**<br>DDP · Loss-owned weight synchronization<br>[![Under Review](assets/badges/sentence-transformers.svg)](https://github.com/huggingface/sentence-transformers/pull/4745) |
 <!-- OSS:END -->
 
 [Explore contribution details →](https://prof.k-bigdata.kr/opensource/)
@@ -52,7 +52,7 @@ I connect research, education and engineering practice through real-world softwa
 <!-- ACTIVITY:START -->
 | Public pull requests | Merged public PRs | Public commits indexed by GitHub |
 | :---: | :---: | :---: |
-| **175** | **160** | **5,232** |
+| **176** | **160** | **5,232** |
 
 [Public PR history](https://github.com/search?q=is%3Apr+is%3Apublic+author%3AHyeopgeon-Lee&type=pullrequests) · [Public commit history](https://github.com/search?q=author%3AHyeopgeon-Lee+is%3Apublic&type=commits)
 
