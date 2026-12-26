@@ -2,11 +2,11 @@ from pathlib import Path
 import html, json, subprocess
 ROOT=Path(__file__).resolve().parents[1]
 data=[
-    ("apache/spark",61793,"Apache Spark","SQL optimizer · Correlated subqueries","spark.png"),
-    ("apache/airflow",79758,"Apache Airflow","ADBC connection autocommit","airflow.svg"),
-    ("apache/arrow",56370,"Apache Arrow","Flight RPC · IPC compression options","arrow.png"),
-    ("pandas-dev/pandas",73220,"pandas","JSON · Floating-point dtype preservation","pandas.svg"),
-    ("huggingface/sentence-transformers",4745,"Sentence Transformers","DDP · Loss-owned weight synchronization","sentence-transformers.png"),
+    ("apache/spark",61793,"Apache Spark","SQL optimizer · correlated subqueries","spark.png"),
+    ("apache/airflow",79758,"Apache Airflow","ADBC autocommit","airflow.svg"),
+    ("apache/arrow",56370,"Apache Arrow","Flight RPC · IPC compression","arrow.png"),
+    ("pandas-dev/pandas",73220,"pandas","JSON · floating-point dtypes","pandas.svg"),
+    ("huggingface/sentence-transformers",4745,"Sentence Transformers","DDP · loss-weight synchronization","sentence-transformers.png"),
 ]
 def api(*args):
     return json.loads(subprocess.check_output(["gh","api",*args],text=True))
@@ -37,22 +37,20 @@ def main():
         else: raise ValueError("Unexpected PR state")
         key=repo.rsplit("/",1)[-1]
         badges[key]=svg_badge(state,color)
-        rows.append(f'| <img src="assets/logos/{key}-card.png" alt="{esc(name)}" width="105"> | **[{name} #{n}]({d["html_url"]})**<br>{summary}<br>[![{state}](assets/badges/{key}.svg)]({d["html_url"]}) |')
+        rows.append(f'- **[{name}]({d["html_url"]})** <a href="{d["html_url"]}"><img src="assets/badges/{key}.svg" alt="{esc(state)}" width="94"></a><br>{summary} · [#{n}]({d["html_url"]})')
     prs=count("is:pr is:public author:Hyeopgeon-Lee")
     merged=count("is:pr is:public is:merged author:Hyeopgeon-Lee")
     commits=count("is:public author:Hyeopgeon-Lee","commits")
     assert merged<=prs and commits>=0
     # Only public search results, never private repo information.
-    activity=f"""| Public pull requests | Merged public PRs | Public commits indexed by GitHub |
-| :---: | :---: | :---: |
-| **{prs:,}** | **{merged:,}** | **{commits:,}** |
+    activity=f"""**{prs:,}** public PRs · **{merged:,}** merged · **{commits:,}** indexed public commits
 
-[Public PR history](https://github.com/search?q=is%3Apr+is%3Apublic+author%3AHyeopgeon-Lee&type=pullrequests) · [Public commit history](https://github.com/search?q=author%3AHyeopgeon-Lee+is%3Apublic&type=commits)
+[PR history](https://github.com/search?q=is%3Apr+is%3Apublic+author%3AHyeopgeon-Lee&type=pullrequests) · [Commit history](https://github.com/search?q=author%3AHyeopgeon-Lee+is%3Apublic&type=commits)
 
-Public search totals include personal repositories."""
-    table="| Project | Contribution & status |\n| :---: | :--- |\n"+"\n".join(rows)
+Includes personal repositories."""
+    contributions="\n".join(rows)
     original=(ROOT/"README.md").read_text(encoding="utf-8")
-    revised=section(original,"<!-- OSS:START -->","<!-- OSS:END -->",table)
+    revised=section(original,"<!-- OSS:START -->","<!-- OSS:END -->",contributions)
     revised=section(revised,"<!-- ACTIVITY:START -->","<!-- ACTIVITY:END -->",activity)
     for key,value in badges.items(): (ROOT/"assets"/"badges"/f"{key}.svg").write_text(value)
     (ROOT/"README.md").write_text(revised,encoding="utf-8")
