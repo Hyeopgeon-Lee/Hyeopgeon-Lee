@@ -4,6 +4,7 @@
 - Apache Airflow: apache/airflow-site project logo.
 - pandas: pandas official website mark.
 - Sentence Transformers: official huggingface/sentence-transformers repository docs/img/logo.png.
+- vLLM: official [vllm-project/vllm logo](https://github.com/vllm-project/vllm/blob/424e88f0f5a071e36713381c4f0addf935f0bdf5/docs/assets/logos/vllm-logo-only-light.png), resized for the profile card.
 - Profile banner and badge SVGs: original layout for this profile.
 
 Public PR and activity counts are generated from the GitHub public search and pull request APIs. Search index counts may differ from the native contribution graph; merged public PRs include personal repositories, not only upstream projects.
