@@ -16,8 +16,11 @@ class MobileLayoutTest(unittest.TestCase):
             {"state": "closed", "merged": False},
             {"state": "open", "draft": True},
             {"state": "open", "draft": False},
+            {"state": "open", "draft": False},
         ]
-        expected = ["Open · Under Review", "Merged", "Closed", "Draft", "Open · Under Review"]
+        expected = ["Open · Under Review", "Merged", "Closed", "Draft", "Open · Under Review", "Open · Under Review"]
+        self.assertEqual(len(refresh.data), len(states))
+        self.assertEqual(refresh.data[-1][:2], ("vllm-project/vllm", 78164))
         payloads = {
             f"repos/{repo}/pulls/{number}": {
                 "number": number,
@@ -50,7 +53,7 @@ class MobileLayoutTest(unittest.TestCase):
                 self.assertEqual(first, readme.read_text(encoding="utf-8"))
             self.assertNotIn("| Project", first)
             self.assertNotIn("| Public pull requests", first)
-            self.assertEqual(first.count('width="300"'), 5)
+            self.assertEqual(first.count('width="300"'), 6)
             self.assertIn("Includes personal repositories.", first)
             self.assertIn("Intro", first)
             self.assertIn("Research", first)

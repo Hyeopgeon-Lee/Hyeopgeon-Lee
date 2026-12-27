@@ -8,6 +8,7 @@ data=[
     ("apache/arrow",56370,"Apache Arrow","Flight IPC compression","arrow-card.png"),
     ("pandas-dev/pandas",73220,"pandas","JSON numeric dtypes","pandas-card.png"),
     ("huggingface/sentence-transformers",4745,"Sentence Transformers","DDP loss synchronization","sentence-transformers-card.png"),
+    ("vllm-project/vllm",78164,"vLLM","MoE RMSNorm overflow","vllm-card.png"),
 ]
 def api(*args):
     return json.loads(subprocess.check_output(["gh","api",*args],text=True))
