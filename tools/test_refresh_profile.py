@@ -18,11 +18,13 @@ class MobileLayoutTest(unittest.TestCase):
             {"state": "open", "draft": False},
             {"state": "open", "draft": False},
             {"state": "open", "draft": False},
+            {"state": "open", "draft": False},
         ]
-        expected = ["Open · Under Review", "Merged", "Closed", "Draft", "Open · Under Review", "Open · Under Review", "Open · Under Review"]
+        expected = ["Open · Under Review", "Merged", "Closed", "Draft", "Open · Under Review", "Open · Under Review", "Open · Under Review", "Open · Under Review"]
         self.assertEqual(len(refresh.data), len(states))
-        self.assertEqual(refresh.data[-2][:2], ("vllm-project/vllm", 78164))
-        self.assertEqual(refresh.data[-1][:2], ("triton-lang/triton", 13435))
+        self.assertEqual(refresh.data[-3][:2], ("vllm-project/vllm", 78164))
+        self.assertEqual(refresh.data[-2][:2], ("triton-lang/triton", 13435))
+        self.assertEqual(refresh.data[-1][:2], ("microsoft/onnxruntime", 35078))
         payloads = {
             f"repos/{repo}/pulls/{number}": {
                 "number": number,
@@ -55,7 +57,7 @@ class MobileLayoutTest(unittest.TestCase):
                 self.assertEqual(first, readme.read_text(encoding="utf-8"))
             self.assertNotIn("| Project", first)
             self.assertNotIn("| Public pull requests", first)
-            self.assertEqual(first.count('width="300"'), 7)
+            self.assertEqual(first.count('width="300"'), 8)
             self.assertIn("Includes personal repositories.", first)
             self.assertIn("Intro", first)
             self.assertIn("Research", first)

@@ -10,6 +10,8 @@ data=[
     ("huggingface/sentence-transformers",4745,"Sentence Transformers","DDP loss synchronization","sentence-transformers-card.png"),
     ("vllm-project/vllm",78164,"vLLM","MoE RMSNorm overflow","vllm-card.png"),
     ("triton-lang/triton",13435,"Triton","Gluon layout inference","triton-card.png"),
+    # Official project logo: https://onnxruntime.ai/images/ONNX-Runtime-logo.png
+    ("microsoft/onnxruntime",35078,"ONNX Runtime","CUDA Resize ROI cache","onnxruntime-card.png"),
 ]
 def api(*args):
     return json.loads(subprocess.check_output(["gh","api",*args],text=True))
