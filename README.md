@@ -10,7 +10,7 @@
 ## Open Source Contributions
 
 <!-- OSS:START -->
-<p><a href="https://github.com/apache/spark/pull/61793"><img src="assets/cards/spark.svg" width="300" alt="Apache Spark #61793 — Open · Under Review: SQL optimizer"></a> <a href="https://github.com/apache/airflow/pull/79758"><img src="assets/cards/airflow.svg" width="300" alt="Apache Airflow #79758 — Open · Under Review: ADBC connection handling"></a> <a href="https://github.com/apache/arrow/pull/56370"><img src="assets/cards/arrow.svg" width="300" alt="Apache Arrow #56370 — Open · Under Review: Flight IPC compression"></a> <a href="https://github.com/pandas-dev/pandas/pull/73220"><img src="assets/cards/pandas.svg" width="300" alt="pandas #73220 — Open · Under Review: JSON numeric dtypes"></a> <a href="https://github.com/huggingface/sentence-transformers/pull/4745"><img src="assets/cards/sentence-transformers.svg" width="300" alt="Sentence Transformers #4745 — Open · Under Review: DDP loss synchronization"></a> <a href="https://github.com/vllm-project/vllm/pull/78164"><img src="assets/cards/vllm.svg" width="300" alt="vLLM #78164 — Open · Under Review: MoE RMSNorm overflow"></a> <a href="https://github.com/triton-lang/triton/pull/13435"><img src="assets/cards/triton.svg" width="300" alt="Triton #13435 — Open · Under Review: Gluon layout inference"></a></p>
+<p><a href="https://github.com/apache/spark/pull/61793"><img src="assets/cards/spark.svg" width="300" alt="Apache Spark #61793 — Open · Under Review: SQL optimizer"></a> <a href="https://github.com/apache/airflow/pull/79758"><img src="assets/cards/airflow.svg" width="300" alt="Apache Airflow #79758 — Open · Under Review: ADBC connection handling"></a> <a href="https://github.com/apache/arrow/pull/56370"><img src="assets/cards/arrow.svg" width="300" alt="Apache Arrow #56370 — Merged: Flight IPC compression"></a> <a href="https://github.com/pandas-dev/pandas/pull/73220"><img src="assets/cards/pandas.svg" width="300" alt="pandas #73220 — Open · Under Review: JSON numeric dtypes"></a> <a href="https://github.com/huggingface/sentence-transformers/pull/4745"><img src="assets/cards/sentence-transformers.svg" width="300" alt="Sentence Transformers #4745 — Open · Under Review: DDP loss synchronization"></a> <a href="https://github.com/vllm-project/vllm/pull/78164"><img src="assets/cards/vllm.svg" width="300" alt="vLLM #78164 — Open · Under Review: MoE RMSNorm overflow"></a> <a href="https://github.com/triton-lang/triton/pull/13435"><img src="assets/cards/triton.svg" width="300" alt="Triton #13435 — Open · Under Review: Gluon layout inference"></a></p>
 <!-- OSS:END -->
 
 [Explore contribution details →](https://prof.k-bigdata.kr/opensource/)
@@ -18,7 +18,7 @@
 ## GitHub Activity
 
 <!-- ACTIVITY:START -->
-<img src="assets/cards/activity-stats.svg" width="620" alt="191 public PRs · 174 merged PRs · 5,267 indexed public commits. Includes personal repositories.">
+<img src="assets/cards/activity-stats.svg" width="620" alt="191 public PRs · 175 merged PRs · 5,268 indexed public commits. Includes personal repositories.">
 <!-- ACTIVITY:END -->
 
 ## Research & Teaching
