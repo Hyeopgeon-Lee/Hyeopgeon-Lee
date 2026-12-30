@@ -18,7 +18,7 @@
 ## GitHub Activity
 
 <!-- ACTIVITY:START -->
-<img src="assets/cards/activity-stats.svg" width="620" alt="192 public PRs · 175 merged PRs · 5,271 indexed public commits. Includes personal repositories.">
+<img src="assets/cards/activity-stats.svg" width="620" alt="192 public PRs · 175 merged PRs · 5,274 indexed public commits. Includes personal repositories.">
 <!-- ACTIVITY:END -->
 
 ## Research & Teaching
